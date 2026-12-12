@@ -117,8 +117,6 @@ namespace Story_Spoiler_App
             var request = new RestRequest("/api/Story/Create", Method.Post);
             request.AddJsonBody(new StoryDTO
             {
-                Title = "",
-                Description = "",
                 Url = ""
             });
             RestResponse<ApiResponseDTO> response = await client.ExecuteAsync<ApiResponseDTO>(request);
