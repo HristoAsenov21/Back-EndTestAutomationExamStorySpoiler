@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore packages
+        run: dotnet restore "RestSharp API Tests/RestSharp API Tests.slnx"
+
+      - name: Build solution
+        run: dotnet build "RestSharp API Tests/RestSharp API Tests.slnx" --configuration Release --no-restore
+
+      - name: Run all tests
+        run: dotnet test "RestSharp API Tests/RestSharp API Tests.slnx" --configuration Release --no-build --verbosity normal
